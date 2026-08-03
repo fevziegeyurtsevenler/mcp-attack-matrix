@@ -105,7 +105,7 @@
         },
         {
           "id": "MCP06:2025",
-          "name": "Prompt Injection via Contextual Payloads",
+          "name": "Intent Flow Subversion",
           "url": "https://owasp.org/www-project-mcp-top-10/"
         },
         {
@@ -271,7 +271,7 @@
       "owasp_mcp": [
         {
           "id": "MCP06:2025",
-          "name": "Prompt Injection via Contextual Payloads",
+          "name": "Intent Flow Subversion",
           "url": "https://owasp.org/www-project-mcp-top-10/"
         }
       ],

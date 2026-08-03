@@ -33,7 +33,7 @@ CANONICAL_OWASP_MCP = [
     ("MCP03:2025", "Tool Poisoning"),
     ("MCP04:2025", "Software Supply Chain Attacks & Dependency Tampering"),
     ("MCP05:2025", "Command Injection & Execution"),
-    ("MCP06:2025", "Prompt Injection via Contextual Payloads"),
+    ("MCP06:2025", "Intent Flow Subversion"),
     ("MCP07:2025", "Insufficient Authentication & Authorization"),
     ("MCP08:2025", "Lack of Audit and Telemetry"),
     ("MCP09:2025", "Shadow MCP Servers"),

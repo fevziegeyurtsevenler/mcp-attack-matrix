@@ -104,7 +104,7 @@ Injection carried in schema fields beyond the description — parameter names, t
 - **Tactic:** Execution
 - **SAFE-MCP:** [SAF-T1102 — Prompt Injection (Multiple Vectors)](https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1102)
 - **MITRE ATLAS:** [AML.T0051.001 — LLM Prompt Injection: Indirect](https://atlas.mitre.org/techniques/AML.T0051.001)
-- **OWASP MCP Top 10:** [MCP06:2025 — Prompt Injection via Contextual Payloads](https://owasp.org/www-project-mcp-top-10/)
+- **OWASP MCP Top 10:** [MCP06:2025 — Intent Flow Subversion](https://owasp.org/www-project-mcp-top-10/)
 
 Untrusted content returned by a tool (a GitHub issue, web page, email, ticket) carries instructions the agent then executes — indirect prompt injection reaching the model through the MCP data path.
 
