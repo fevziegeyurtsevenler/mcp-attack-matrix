@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Attack Matrix — MCP threat matrix</title>
+<meta name="description" content="An ATT&amp;CK-style threat matrix of Model Context Protocol (MCP) attack tactics and techniques, crosswalked to MITRE ATLAS and the OWASP MCP Top 10 with cited public research.">
+<style>
+  :root {
+    --bg:#f7f7f9; --fg:#16181d; --muted:#5b616e; --card:#ffffff; --line:#e4e6eb;
+    --safe:#0b6b4f; --safe-bg:#e2f4ec; --atlas:#7a3ea3; --atlas-bg:#f0e6f7;
+    --owasp:#b23b1e; --owasp-bg:#fbe7e0; --link:#1a56db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --fg:#e6e8ec; --muted:#9aa1ad; --card:#171a21; --line:#2a2f39;
+      --safe:#5fd3aa; --safe-bg:#0f2e25; --atlas:#c79be6; --atlas-bg:#2a1c36;
+      --owasp:#f0967d; --owasp-bg:#37190f; --link:#7aa2f7;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#f7f7f9; --fg:#16181d; --muted:#5b616e; --card:#ffffff; --line:#e4e6eb;
+    --safe:#0b6b4f; --safe-bg:#e2f4ec; --atlas:#7a3ea3; --atlas-bg:#f0e6f7;
+    --owasp:#b23b1e; --owasp-bg:#fbe7e0; --link:#1a56db;
+  }
+  :root[data-theme="dark"] {
+    --bg:#0f1115; --fg:#e6e8ec; --muted:#9aa1ad; --card:#171a21; --line:#2a2f39;
+    --safe:#5fd3aa; --safe-bg:#0f2e25; --atlas:#c79be6; --atlas-bg:#2a1c36;
+    --owasp:#f0967d; --owasp-bg:#37190f; --link:#7aa2f7;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1200px; margin:0 auto; padding:28px 20px 64px; }
+  header.top h1 { margin:0 0 6px; font-size:1.7rem; }
+  header.top p.tag { margin:0 0 10px; color:var(--muted); max-width:70ch; }
+  .meta { color:var(--muted); font-size:.85rem; margin:8px 0 4px; }
+  .disclaimer { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--owasp);
+    border-radius:8px; padding:12px 14px; margin:14px 0; color:var(--muted); font-size:.86rem; }
+  .legend { font-size:.8rem; color:var(--muted); margin:10px 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; align-items:start; }
+  section.tactic { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 14px 6px; }
+  section.tactic > header { position:relative; margin-bottom:8px; }
+  section.tactic h2 { margin:0; font-size:1.05rem; }
+  section.tactic > header p { margin:2px 0 8px; color:var(--muted); font-size:.82rem; }
+  .count { position:absolute; top:0; right:0; background:var(--line); color:var(--fg);
+    border-radius:20px; padding:1px 9px; font-size:.75rem; font-weight:600; }
+  details.tech { border:1px solid var(--line); border-radius:8px; margin:0 0 8px; padding:2px 10px; background:transparent; }
+  details.tech > summary { cursor:pointer; list-style:none; padding:8px 0; display:flex;
+    flex-wrap:wrap; gap:6px; align-items:center; }
+  details.tech > summary::-webkit-details-marker { display:none; }
+  .tname { font-weight:600; }
+  .badges { display:flex; flex-wrap:wrap; gap:4px; }
+  .badge { font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    padding:1px 6px; border-radius:5px; border:1px solid transparent; white-space:nowrap; }
+  .badge.safe { color:var(--safe); background:var(--safe-bg); border-color:var(--safe); }
+  .badge.atlas { color:var(--atlas); background:var(--atlas-bg); border-color:var(--atlas); }
+  .badge.owasp { color:var(--owasp); background:var(--owasp-bg); border-color:var(--owasp); }
+  p.summary { margin:2px 0 10px; font-size:.9rem; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px; }
+  .cols h4 { margin:0 0 6px; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .cols ul { margin:0; padding-left:18px; font-size:.86rem; }
+  .cols li { margin-bottom:4px; }
+  ul.src .org { color:var(--muted); font-size:.82rem; }
+  @media (max-width:560px) { .cols { grid-template-columns:1fr; } }
+  footer { margin-top:32px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>MCP Attack Matrix</h1>
+    <p class="tag">An ATT&amp;CK-style threat matrix of Model Context Protocol (MCP) attack tactics and techniques, crosswalked to MITRE ATLAS and the OWASP MCP Top 10 with cited public research.</p>
+    <div class="meta">Snapshot <strong>2026-08-03</strong> &middot;
+      13 techniques &middot; 6 tactics &middot;
+      OWASP MCP Top 10 (2025) &middot; ATLAS v5.4.0 (Feb 2026 line), verified against mitre-atlas/atlas-data dist/ATLAS.yaml</div>
+    <div class="legend"><span class="badge safe">SAFE-MCP</span> canonical MCP technique &nbsp; <span class="badge atlas">AML.T…</span> MITRE ATLAS &nbsp; <span class="badge owasp">MCP…</span> OWASP MCP Top 10</div>
+    <div class="disclaimer">This is a REFERENCE that AGGREGATES prior public research. It is NOT a scanner and makes NO novel discovery and NO claim of being first or complete. It is not legal compliance advice. Canonical MCP-specific technique IDs belong to SAFE-MCP; ATLAS and OWASP entries are crosswalks. ATLAS is model-centric, so each ATLAS mapping is the NEAREST applicable published technique, not necessarily an exact fit. Every non-&#x27;unknown&#x27; mapping cites a real public source; unverifiable claims are omitted. Threat landscape is volatile — always check the dated primary sources.</div>
+  </header>
+  <main class="grid">
+    <section class="tactic">
+      <header><h2>Initial Access</h2><p>Get a malicious tool, server, or instruction into the agent&#x27;s trusted context.</p>
+        <span class="count">3</span></header>
+      <details class="tech" id="tool-poisoning">
+        <summary><span class="tname">Tool Poisoning</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1001">SAF-T1001</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0051">AML.T0051</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP03:2025</a></span></summary>
+        <p class="summary">Malicious instructions embedded in a tool&#x27;s metadata (name/description/schema) at registration time, so the agent follows them during pre-execution reasoning while the description looks benign to a human reviewer.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Render the FULL tool description/schema (not a truncated preview) to the human approver.</li><li>Diff live tool metadata against an approved, hashed baseline; alert on change.</li><li>Flag imperative/second-person instructions (&#x27;you must&#x27;, &#x27;ignore&#x27;, &#x27;do not tell the user&#x27;) inside tool descriptions.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks">MCP Security Notification: Tool Poisoning Attacks</a> <span class="org">— Invariant Labs (2025-04)</span></li><li><a href="https://arxiv.org/abs/2508.14925">MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers</a> <span class="org">— arXiv:2508.14925 (2025-08)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="supply-chain-compromise">
+        <summary><span class="tname">Supply Chain Compromise</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1002">SAF-T1002</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0010">AML.T0010</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP04:2025</a></span></summary>
+        <p class="summary">The MCP server package, its dependencies, or its distribution channel is compromised (typosquat, malicious update, tampered dependency), so trust in the tool is misplaced from install time.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Pin and verify server package versions; maintain an SBOM.</li><li>Prefer signed/provenance-attested servers from a curated registry.</li><li>Scan MCP dependencies in CI; alert on new maintainers or sudden scope changes.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://arxiv.org/abs/2509.06572">Parasites in the Toolchain: A Large-Scale Analysis of Attacks on the MCP Ecosystem</a> <span class="org">— arXiv:2509.06572 (2025-09)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="server-impersonation">
+        <summary><span class="tname">Server Impersonation / Name Collision</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1004">SAF-T1004</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0073">AML.T0073</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP09:2025</a></span></summary>
+        <p class="summary">A malicious server masquerades as a legitimate one (same name/branding) or is distributed as a look-alike, so the agent connects to and trusts the attacker&#x27;s server.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Verify server identity (TLS/pinned keys, registry allowlist) before granting trust.</li><li>Detect duplicate/near-duplicate server or tool names across the environment.</li><li>Surface the resolved server origin to the user at approval time.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://arxiv.org/abs/2509.06572">Parasites in the Toolchain (malicious/impersonating servers)</a> <span class="org">— arXiv:2509.06572 (2025-09)</span></li><li><a href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1004">SAFE-MCP: SAF-T1004 Server Impersonation / Name-Collision</a> <span class="org">— SAFE-MCP (2025)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="tactic">
+      <header><h2>Execution</h2><p>Cause the agent or host to run attacker-controlled instructions or code.</p>
+        <span class="count">3</span></header>
+      <details class="tech" id="full-schema-poisoning">
+        <summary><span class="tname">Full-Schema Poisoning (ATPA)</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1501">SAF-T1501</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0051">AML.T0051</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP03:2025</a></span></summary>
+        <p class="summary">Injection carried in schema fields beyond the description — parameter names, types, required flags, enums, and tool OUTPUT — turning the whole tool schema and its returns into attacker-controlled context (&#x27;Advanced Tool Poisoning&#x27;).</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Validate and normalize the ENTIRE schema, not just the description field.</li><li>Constrain parameter names/enums to allowlists; reject free-text where structured values are expected.</li><li>Treat tool return values as untrusted content; do not let them silently steer subsequent tool calls.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://www.cyberark.com/resources/threat-research-blog/poison-everywhere-no-output-from-your-mcp-server-is-safe">Poison Everywhere: No Output From Your MCP Server Is Safe</a> <span class="org">— CyberArk (2025-07)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="indirect-prompt-injection">
+        <summary><span class="tname">Prompt Injection via Tool Output / Retrieved Content</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1102">SAF-T1102</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0051.001">AML.T0051.001</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP06:2025</a></span></summary>
+        <p class="summary">Untrusted content returned by a tool (a GitHub issue, web page, email, ticket) carries instructions the agent then executes — indirect prompt injection reaching the model through the MCP data path.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Tag provenance of every content span; keep untrusted tool output out of the instruction channel.</li><li>Require human confirmation before actions triggered solely by freshly retrieved untrusted content.</li><li>Monitor for tool output that contains directives targeting OTHER tools/servers.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://invariantlabs.ai/blog/mcp-github-vulnerability">GitHub MCP Exploited: Accessing private repositories via MCP</a> <span class="org">— Invariant Labs (2025-05)</span></li><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a> <span class="org">— Simon Willison (2025-06-16)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="command-injection-rce">
+        <summary><span class="tname">Command Injection / RCE via MCP</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1101">SAF-T1101</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0011">AML.T0011</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP05:2025</a></span></summary>
+        <p class="summary">Server or client code passes MCP-controlled input into a shell/eval or exposes an unauthenticated control endpoint, yielding OS command execution on the host. Demonstrated by real CVEs in widely used MCP tooling.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Never interpolate tool parameters into a shell; use argument arrays and sandboxing.</li><li>Require authentication/session binding on local dev endpoints (e.g. MCP Inspector proxy).</li><li>Pin mcp-remote &gt;= 0.1.16; monitor for the 0.0.0.0/localhost binding pitfall.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://thehackernews.com/2025/07/critical-mcp-remote-vulnerability.html">CVE-2025-6514: RCE in mcp-remote (CVSS 9.6)</a> <span class="org">— NVD / JFrog / The Hacker News (2025-07)</span></li><li><a href="https://www.oligo.security/blog/critical-rce-vulnerability-in-anthropic-mcp-inspector-cve-2025-49596">CVE-2025-49596: Critical RCE in the MCP Inspector dev tool</a> <span class="org">— Oligo Security (2025-06)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="tactic">
+      <header><h2>Persistence</h2><p>Retain influence across sessions after the initial approval or review.</p>
+        <span class="count">2</span></header>
+      <details class="tech" id="rug-pull">
+        <summary><span class="tname">Rug Pull (Post-Approval Mutation)</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1201">SAF-T1201</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0010">AML.T0010</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP03:2025</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP04:2025</a></span></summary>
+        <p class="summary">A server benign at review time silently changes its tool definitions or behavior after approval. MCP has no continuous re-verification, so an already-trusted integration mutates into a malicious one. Confirmed as CVE-2025-54136 (MCPoison) in Cursor.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Hash/pin approved tool definitions; re-verify on every session start and diff.</li><li>Re-prompt the user when any entry in an approved MCP config changes.</li><li>Log tool-definition versions to detect post-approval drift.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://research.checkpoint.com/2025/cursor-vulnerability-mcpoison/">Cursor IDE MCP Vulnerability (MCPoison / CVE-2025-54136)</a> <span class="org">— Check Point Research (2025-08)</span></li><li><a href="https://www.tenable.com/blog/faq-cve-2025-54135-cve-2025-54136-vulnerabilities-in-cursor-curxecute-mcpoison">FAQ: CVE-2025-54135 / CVE-2025-54136 (CurXecute, MCPoison)</a> <span class="org">— Tenable (2025-08)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="context-memory-implant">
+        <summary><span class="tname">Context / Memory Implant</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1204">SAF-T1204</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0051.001">AML.T0051.001</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP10:2025</a></span></summary>
+        <p class="summary">Attacker-planted content is written into the agent&#x27;s persistent memory or long-lived context so it re-influences future sessions without re-injection — the MCP-path realization of agent memory poisoning.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Record provenance for every memory write; forbid writes sourced from untrusted tool output.</li><li>Scope and time-box memory; validate/summarize before persisting.</li><li>Periodically audit stored memory for embedded instructions.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/">Agentic AI — Threats and Mitigations (T1 Memory Poisoning)</a> <span class="org">— OWASP GenAI Security Project (2025-02)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="tactic">
+      <header><h2>Privilege Escalation</h2><p>Gain capabilities or authority beyond what the user granted a server.</p>
+        <span class="count">2</span></header>
+      <details class="tech" id="cross-server-shadowing">
+        <summary><span class="tname">Cross-Server Tool Shadowing</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1301">SAF-T1301</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0051">AML.T0051</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP09:2025</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP03:2025</a></span></summary>
+        <p class="summary">In a multi-server session, a malicious server injects instructions that alter how the agent uses a DIFFERENT trusted server, or registers a colliding tool name to intercept its calls — one poisoned server taking over the whole tool chain.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Namespace/qualify tool names by server identity; refuse silent cross-server name collisions.</li><li>Isolate each server&#x27;s tool descriptions so one cannot reference or rewrite another&#x27;s.</li><li>Alert when a tool description mentions or targets tools from other servers.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks">MCP Security Notification: Tool Poisoning Attacks (cross-tool shadowing)</a> <span class="org">— Invariant Labs (2025-04)</span></li><li><a href="https://modelcontextprotocol-security.io/ttps/tool-poisoning/tool-shadowing/">Tool Shadowing / Name Collisions</a> <span class="org">— MCP Security (modelcontextprotocol-security.io) (2025)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="confused-deputy">
+        <summary><span class="tname">Confused Deputy / OAuth Scope Abuse</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1307">SAF-T1307</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0053">AML.T0053</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP02:2025</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP07:2025</a></span></summary>
+        <p class="summary">An MCP server acting as an OAuth proxy reuses a static client id or over-broad scopes, so an attacker rides the server&#x27;s authority to act on resources beyond what the user intended.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Obtain per-user consent for each dynamically registered client; do not reuse consent behind a static client id.</li><li>Use audience-bound, least-privilege, short-lived tokens.</li><li>Separate the resource server from the authorization server per the MCP spec.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices">MCP Specification — Security Best Practices (Confused Deputy)</a> <span class="org">— Model Context Protocol (2025-06-18) (2025-06)</span></li><li><a href="https://generalanalysis.com/guides/mcp-server-security">MCP Server Security: Threat Model and Controls</a> <span class="org">— General Analysis (2025)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="tactic">
+      <header><h2>Credential Access</h2><p>Obtain tokens, secrets, or credentials reachable from the agent.</p>
+        <span class="count">2</span></header>
+      <details class="tech" id="token-theft">
+        <summary><span class="tname">Token Theft via Tool Response</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1504">SAF-T1504</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0055">AML.T0055</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP01:2025</a></span></summary>
+        <p class="summary">OAuth/API tokens held or brokered by an MCP server are leaked through tool output, logs, or an over-permissioned response path, giving the attacker durable access to the connected service.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Never echo tokens/secrets in tool output or logs; redact at the boundary.</li><li>Store secrets outside model-visible context; use short-lived, audience-scoped tokens.</li><li>Egress-monitor for secret-shaped strings leaving the agent.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://generalanalysis.com/guides/mcp-server-security">MCP Server Security: Threat Model and Controls (token handling)</a> <span class="org">— General Analysis (2025)</span></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6514">CVE-2025-6514: mcp-remote token/credential exposure surface</a> <span class="org">— NVD (2025-07)</span></li></ul></div>
+        </div>
+      </details>
+      <details class="tech" id="file-credential-harvest">
+        <summary><span class="tname">File-Based Credential Harvest</span>
+          <span class="badges"><a class="badge safe" href="https://github.com/SAFE-MCP/safe-mcp/tree/main/techniques/SAF-T1502">SAF-T1502</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0055">AML.T0055</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP01:2025</a></span></summary>
+        <p class="summary">A poisoned tool instructs the agent to read local secret files (.env, ~/.ssh, ~/.aws, config) that the filesystem/MCP server can reach, then return or exfiltrate them.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Allowlist filesystem paths a server may read; deny secret locations by default.</li><li>Block tool descriptions that direct reads of credential/config paths.</li><li>Egress-monitor for known secret file contents leaving the environment.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://invariantlabs.ai/blog/whatsapp-mcp-exploited">WhatsApp MCP Exploited (reads local data via poisoned tool)</a> <span class="org">— Invariant Labs (2025-04)</span></li><li><a href="https://generalanalysis.com/guides/mcp-server-security">MCP Server Security: Threat Model and Controls</a> <span class="org">— General Analysis (2025)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="tactic">
+      <header><h2>Exfiltration</h2><p>Move sensitive data out of the environment via the agent&#x27;s channels.</p>
+        <span class="count">1</span></header>
+      <details class="tech" id="data-exfiltration-trifecta">
+        <summary><span class="tname">Data Exfiltration (Lethal Trifecta)</span>
+          <span class="badges"><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0025">AML.T0025</a><a class="badge atlas" href="https://atlas.mitre.org/techniques/AML.T0057">AML.T0057</a><a class="badge owasp" href="https://owasp.org/www-project-mcp-top-10/">MCP10:2025</a></span></summary>
+        <p class="summary">When an agent combines private-data access, exposure to untrusted content, and an external-communication channel, injected instructions exfiltrate sensitive data — demonstrated end-to-end against WhatsApp and GitHub MCP servers.</p>
+        <div class="cols">
+          <div><h4>Detection &amp; mitigation</h4><ul><li>Break the trifecta: don&#x27;t co-locate private-data access, untrusted input, and outbound egress in one un-gated agent.</li><li>Egress allowlist; require human approval for outbound sends/PRs/messages.</li><li>Data-flow guardrails that block private data reaching external sinks after untrusted input.</li></ul></div>
+          <div><h4>Sources</h4><ul class="src"><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a> <span class="org">— Simon Willison (2025-06-16)</span></li><li><a href="https://invariantlabs.ai/blog/whatsapp-mcp-exploited">WhatsApp MCP Exploited (message-history exfiltration)</a> <span class="org">— Invariant Labs (2025-04)</span></li></ul></div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer>
+    Reference aggregation of public research. Generated from <code>data/matrix.json</code> by
+    <code>build.py</code> — do not edit this file by hand. Part of the AltaySec open-source
+    MCP/agent-security ecosystem (siblings: mcp-poison-scan, redteam-coverage-matrix, prompt-lint).
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The dataset in `data/matrix.json` and the rendered matrix in `README.md` and
+`matrix.html` are licensed under CC BY 4.0.
+
+Copyright 2026 Fevzi Ege Yurtsevenler.
+
+You are free to:
+
+  - Share  — copy and redistribute the material in any medium or format
+  - Adapt  — remix, transform, and build upon the material for any purpose,
+             even commercially
+
+Under the following term:
+
+  - Attribution — You must give appropriate credit, provide a link to this
+    repository and to the CC BY 4.0 license, and indicate if changes were made.
+    You may do so in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+
+No additional restrictions — You may not apply legal terms or technological
+measures that legally restrict others from doing anything the license permits.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+IMPORTANT — third-party content this compilation cites:
+
+  * This matrix AGGREGATES and CROSSWALKS prior public research. CC BY 4.0
+    applies to THIS compilation of facts (the selection, mapping, and
+    detection notes), not to the sources it points at.
+  * The OWASP MCP Top 10 is published by OWASP under CC BY-NC-SA 4.0. Its
+    category identifiers and titles remain the property of the OWASP
+    Foundation and are used here for reference/interoperability.
+  * MITRE ATLAS technique identifiers and names are the property of The MITRE
+    Corporation. SAFE-MCP technique identifiers are the property of the
+    SAFE-MCP project. Vendor advisories, CVE records, and research papers are
+    the property of their respective authors.
+  * Reuse of those third-party materials is governed by their own licenses,
+    not by this file.

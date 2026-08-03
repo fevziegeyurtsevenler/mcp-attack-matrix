@@ -1,0 +1,33 @@
+MCP Attack Matrix
+Copyright 2026 Fevzi Ege Yurtsevenler
+
+This product includes software licensed under the Apache License, Version 2.0
+(build.py, tests/). The data compilation in data/matrix.json and the rendered
+matrix (README.md, matrix.html) are licensed under CC BY 4.0 (see LICENSE-DATA).
+
+This project is a REFERENCE that aggregates and crosswalks PUBLIC research on
+Model Context Protocol (MCP) security. It is not a scanner, it makes no novel
+discovery, and it publishes no exploit code or original vulnerabilities. It is
+engineering reference material, not legal compliance or advice.
+
+Frameworks and prior art crosswalked or cited (with gratitude), each governed by
+its own license and owned by its respective authors:
+
+  * SAFE-MCP — ATT&CK-style MCP TTP framework (canonical SAF-T#### identifiers).
+    https://github.com/SAFE-MCP/safe-mcp
+  * MITRE ATLAS — The MITRE Corporation. https://atlas.mitre.org/
+    Technique IDs/names verified against https://github.com/mitre-atlas/atlas-data
+  * OWASP MCP Top 10 (2025) — OWASP Foundation, CC BY-NC-SA 4.0.
+    https://owasp.org/www-project-mcp-top-10/
+  * OWASP GenAI Security Project — Agentic AI Threats & Mitigations.
+    https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/
+
+Research, advisories, and disclosures cited per-technique include work by:
+Invariant Labs, CyberArk, Check Point Research, Tenable, Oligo Security, JFrog,
+General Analysis, Simon Willison, the MCP project (modelcontextprotocol.io and
+modelcontextprotocol-security.io), NVD, and the authors of MCPTox
+(arXiv:2508.14925), MCPSecBench (arXiv:2508.13220), and "Parasites in the
+Toolchain" (arXiv:2509.06572). See data/matrix.json for per-technique URLs and
+dates.
+
+All trademarks and product names are the property of their respective owners.
