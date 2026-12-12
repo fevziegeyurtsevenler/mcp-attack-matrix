@@ -400,3 +400,7 @@ Top 10 under CC BY-NC-SA 4.0) govern their respective content.
 
 _Author: Fevzi Ege Yurtsevenler. This project aggregates and crosswalks public MCP-security
 research; it does not publish exploit code or original vulnerabilities._
+
+## Citation
+
+To cite this work, use [CITATION.cff](CITATION.cff). Published by [AltaySec](https://altaysec.com.tr).
