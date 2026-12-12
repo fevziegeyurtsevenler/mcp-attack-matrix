@@ -7,5 +7,5 @@ authors:
     given-names: Fevzi Ege
     affiliation: AltaySec
 year: 2026
-license: Apache-2.0
+license: Apache-2.0 # code; the data in data/ is CC-BY-4.0 (see LICENSE-DATA)
 url: "https://github.com/fevziegeyurtsevenler/mcp-attack-matrix"
